@@ -148,7 +148,11 @@ const Komagataella = struct {
             },
             .gap => {
                 const codingEnd = std.mem.indexOf(u8, dna.sequence, "GTTTTAGCCTTAGAC") orelse dna.sequence.len;
-                return try fasta.DNA.init(allocator, newHeader, dna.sequence[492..codingEnd]);
+                if (std.mem.eql(u8, dna.sequence[492..495], "ATG")){ // This is for secreted plasmids
+                    return try fasta.DNA.init(allocator, newHeader, dna.sequence[492..codingEnd]);
+                }
+                // This is for cytoplasmic plasmids
+                return try fasta.DNA.init(allocator, newHeader, dna.sequence[500..codingEnd]);
             },
             .unknown => {
                 return KpError.PromoterNotFound;
@@ -340,16 +344,22 @@ pub fn main(init: std.process.Init) !void {
                 if (start) {
                     const id: [3]u8 = entry.name[4..7].*;
                     const integer = try std.fmt.parseInt(u16, &id, 10);
+                    std.debug.print("integer: {d}\n", .{integer});
                     const eid: PlasmidIdentifier = @enumFromInt(integer);
                     const answer = try returnExpectedFile(allocator, io, directory, entry.name);
                     if (answer) |value| {
                         defer allocator.free(value);
-                        const fullPath = try std.fmt.allocPrint(allocator, "{s}/{s}/{s}", .{ directory, entry.name, value });
+                        const fullPath = try std.fmt.allocPrint(allocator, "{s}{s}/{s}", .{ directory, entry.name, value });
+                        std.debug.print("fullPath: {s}\n", .{fullPath});
                         defer allocator.free(fullPath);
                         const k = Komagataella.init(io, allocator, fullPath) catch |err| {
-                            if (err == KpError.PromoterNotFound) continue; // ignore if it isn't one of the expression plasmids
+                            if (err == KpError.PromoterNotFound) {
+                                std.debug.print("Promoter not found for {s}\n", .{fullPath});
+                                continue;
+                            } // ignore if it isn't one of the expression plasmids
                             return err;
                         };
+//                        std.debug.print("k: {}\n", .{k});
 //                        defer k.deinit(allocator);
                         try plasmids.put(allocator, eid, k);
                         // const kf = try std.fmt.allocPrint(allocator, "{f}", .{k});
@@ -358,6 +368,7 @@ pub fn main(init: std.process.Init) !void {
 //                        try k.printCSV(io, stdout);
 //                        try stdout.writeStreamingAll(io, "----------------------------------------\n");
                     } else {
+                        std.debug.print("The answer had no value.\n", .{});
                         continue;
                     }
 
@@ -369,7 +380,7 @@ pub fn main(init: std.process.Init) !void {
     }
     // First print all Komagataella structs in order, according to format
     var i: u16 = 100;
-    while (i < 315) : (i += 1) {
+    while (i < 400) : (i += 1) {
         const k = plasmids.get(@enumFromInt(i));
         if (k) |value| {
             const kf = try std.fmt.allocPrint(allocator, "{f}", .{value});
@@ -380,7 +391,7 @@ pub fn main(init: std.process.Init) !void {
     }
     // Second print all Komagataella structs in csv
     i = 100;
-    while (i < 315) : (i += 1) {
+    while (i < 400) : (i += 1) {
         const k = plasmids.get(@enumFromInt(i));
         if (k) |value| {
             try value.printCSV(io, stdout);

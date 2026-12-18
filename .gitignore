@@ -2,3 +2,4 @@ blastdb/
 sequences/
 .zig-cache/
 zig-out/
+output/

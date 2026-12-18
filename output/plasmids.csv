@@ -1,0 +1,159 @@
+plasmid,promoter,sss,mw,blastp,id,length
+pTAN108,aox1,alpha,49.36,jgi|Fusgr2_1|1008643|CE8643_89,274,463
+pTAN109,aox1,alpha,47.93,jgi|Fusve2|4064|FVEG_08877T0,415,440
+pTAN110,aox1,alpha,58.80,jgi|Fusve2|4088|FVEG_08897T0,511,536
+pTAN111,aox1,alpha,60.35,jgi|Fusve2|19801|FVEG_07233T0,518,542
+pTAN116,aox1,alpha,29.65,Zm00001eb078730_P001 pep chromosome:Zm-B,247,276
+pTAN117,aox1,alpha,7.56,,,75
+pTAN121,aox1,alpha,27.10,Zm00001eb078730_P001 pep chromosome:Zm-B,248,254
+pTAN122,aox1,alpha,27.17,Zm00001eb078730_P001 pep chromosome:Zm-B,255,257
+pTAN124,aox1,alpha,32.82,sp|P42212|GFP_AEQVI Green fluorescent pr,234,301
+pTAN134,aox1,alpha,6.42,,,65
+pTAN135,aox1,alpha,73.71,sp|P42212|GFP_AEQVI Green fluorescent pr,234,674
+pTAN138,aox1,alpha,26.57,sp|O24603|CHI_ARATH Endochitinase CHI OS,246,248
+pTAN139,aox1,alpha,26.41,sp|O24598|CHI58_ARATH Endochitinase At2g,241,243
+pTAN140,aox1,alpha,25.99,sp|O24658|CHI59_ARATH Endochitinase At2g,240,242
+pTAN141,aox1,alpha,27.23,sp|O22842|CHI61_ARATH Endochitinase At2g,253,255
+pTAN142,aox1,alpha,26.60,sp|Q9M2U5|CHI5_ARATH Endochitinase EP3 O,246,247
+pTAN143,aox1,alpha,26.34,Zm00001eb425600_P001 pep chromosome:Zm-B,248,250
+pTAN144,aox1,alpha,67.25,jgi|Fusve2|12115|FVEG_13630T0,614,616
+pTAN145,aox1,alpha,42.15,jgi|Fusve2|12115|FVEG_13630T0,388,390
+pTAN146,aox1,alpha,25.39,jgi|Fusve2|12115|FVEG_13630T0,226,228
+pTAN148,aox1,alpha,69.93,jgi|Fusve2|12115|FVEG_13630T0,614,639
+pTAN153,aox1,alpha,69.82,jgi|Fusgr2_1|1412108|estExt_Genemark4.C_,603,638
+pTAN154,aox1,alpha,71.17,jgi|Fusgr2_1|1412108|estExt_Genemark4.C_,355,650
+pTAN155,aox1,alpha,63.40,jgi|Fusve2|12115|FVEG_13630T0,362,581
+pTAN156,aox1,alpha,46.56,,,422
+pTAN158,aox1,alpha,53.61,jgi|Fusve2|18953|FVEG_06704T0,278,505
+pTAN159,aox1,alpha,68.62,sp|W6YKT9|PGH_COCC2 Polyglycine hydrolas,621,623
+pTAN160,aox1,alpha,69.04,sp|A0A0A7LRQ7|PGH_EPISO Polyglycine hydr,619,621
+pTAN161,aox1,alpha,71.88,,,660
+pTAN162,aox1,alpha,71.40,,,659
+pTAN163,aox1,alpha,68.34,sp|C7YS44|PGH_FUSV7 Polyglycine hydrolas,614,616
+pTAN164,aox1,alpha,77.00,jgi|Fusgr2_1|1409940|estExt_Genemark4.C_,679,681
+pTAN165,aox1,alpha,77.04,jgi|Fusgr2_1|1409940|estExt_Genemark4.C_,676,681
+pTAN166,aox1,alpha,79.68,jgi|Fusgr2_1|1409940|estExt_Genemark4.C_,679,704
+pTAN168,aox1,alpha,26.98,Zm00001eb078730_P001 pep chromosome:Zm-B,251,254
+pTAN169,aox1,alpha,30.27,sp|A0A0A7LRQ7|PGH_EPISO Polyglycine hydr,272,274
+pTAN170,aox1,alpha,70.47,sp|C7YS44|PGH_FUSV7 Polyglycine hydrolas,251,642
+pTAN171,aox1,alpha,30.80,sp|C7YS44|PGH_FUSV7 Polyglycine hydrolas,98,279
+pTAN172,aox1,alpha,30.69,sp|C7YS44|PGH_FUSV7 Polyglycine hydrolas,96,285
+pTAN173,aox1,alpha,46.25,Zm00001eb307510_P001 pep chromosome:Zm-B,350,425
+pTAN174,aox1,alpha,46.10,Zm00001eb363390_P003 pep chromosome:Zm-B,242,412
+pTAN175,aox1,alpha,27.22,sp|Q9M2U5|CHI5_ARATH Endochitinase EP3 O,169,251
+pTAN179,aox1,alpha,31.72,Zm00001eb272050_P001 pep chromosome:Zm-B,235,303
+pTAN182,aox1,alpha,27.10,Zm00001eb078730_P001 pep chromosome:Zm-B,246,254
+pTAN183,aox1,alpha,27.06,Zm00001eb078730_P001 pep chromosome:Zm-B,246,254
+pTAN184,aox1,alpha,27.08,Zm00001eb078730_P001 pep chromosome:Zm-B,246,254
+pTAN187,aox1,alpha,27.54,Zm00001eb340820_P001 pep chromosome:Zm-B,246,248
+pTAN188,aox1,alpha,26.47,Zm00001eb246640_P001 pep chromosome:Zm-B,246,248
+pTAN189,aox1,alpha,31.45,Zm00001eb168350_P001 pep chromosome:Zm-B,281,288
+pTAN190,aox1,alpha,24.78,,,218
+pTAN193,aox1,alpha,38.13,jgi|Fusve2|42|FVEG_00027T0,235,379
+pTAN196,aox1,alpha,47.90,jgi|Fusgr2_1|1410300|estExt_Genemark4.C_,153,430
+pTAN197,aox1,alpha,72.49,,,667
+pTAN198,aox1,alpha,57.00,jgi|Fusve2|14418|FVEG_03672T0,158,526
+pTAN199,aox1,alpha,78.08,,,734
+pTAN201,aox1,alpha,31.50,,,263
+pTAN202,aox1,alpha,97.18,jgi|Fusgr2_1|1558177|fgenesh1_pm.2_#_101,360,919
+pTAN203,aox1,alpha,85.43,jgi|Fusgr2_1|1527796|fgenesh1_kg.4_#_167,279,798
+pTAN204,aox1,alpha,26.83,Zm00001eb078730_P001 pep chromosome:Zm-B,248,252
+pTAN205,aox1,alpha,26.90,Zm00001eb078730_P001 pep chromosome:Zm-B,255,255
+pTAN206,aox1,alpha,96.70,tr|A0AAD9SBX7|A0AAD9SBX7_DIAAM Minor ext,749,900
+pTAN207,aox1,cytoplasmic,98.41,tr|A0AAD9SBX7|A0AAD9SBX7_DIAAM Minor ext,764,917
+pTAN208,aox1,cytoplasmic,98.05,tr|A0AAD9SBX7|A0AAD9SBX7_DIAAM Minor ext,754,914
+pTAN209,gap,alpha,96.70,tr|A0AAD9SBX7|A0AAD9SBX7_DIAAM Minor ext,749,900
+pTAN210,aox1,alpha,99.28,QIR83317.1 kilbournase [Stenocarpella ma,925,927
+pTAN213,gap,alpha,99.28,QIR83317.1 kilbournase [Stenocarpella ma,925,927
+pTAN215,aox1,alpha,43.79,sp|P42212|GFP_AEQVI Green fluorescent pr,234,395
+pTAN216,aox1,alpha,44.40,sp|P42212|GFP_AEQVI Green fluorescent pr,234,396
+pTAN218,gap,cytoplasmic,46.82,jgi|Fusgr2_1|1412307|estExt_Genemark4.C_,422,423
+pTAN219,gap,cytoplasmic,49.73,jgi|Fusgr2_1|1353885|estExt_Genewise1.C_,450,451
+pTAN220,gap,alpha,95.14,tr|A0AAD9SBX7|A0AAD9SBX7_DIAAM Minor ext,755,885
+pTAN221,gap,cytoplasmic,42.66,tr|A0A185N8E8|A0A185N8E8_9HYPO Tri14 pro,363,386
+pTAN222,gap,cytoplasmic,42.90,tr|A0ACC0V8T5|A0ACC0V8T5_9HYPO Uncharact,367,393
+pTAN223,aox1,alpha,37.08,Zm00001eb258580_P001 pep chromosome:Zm-B,338,346
+pTAN224,aox1,cytoplasmic,42.66,tr|A0A185N8E8|A0A185N8E8_9HYPO Tri14 pro,363,386
+pTAN225,aox1,cytoplasmic,42.90,tr|A0ACC0V8T5|A0ACC0V8T5_9HYPO Uncharact,367,393
+pTAN226,aox1,alpha,13.65,Zm00001eb167720_P001 pep chromosome:Zm-B,123,126
+pTAN227,aox1,alpha,24.59,tr|A0ABM3AVM1|A0ABM3AVM1_GOSHI Cysteine-,218,220
+pTAN228,aox1,alpha,26.70,Zm00001eb323310_P002 pep chromosome:Zm-B,246,249
+pTAN229,aox1,alpha,28.51,Zm00001eb323350_P001 pep chromosome:Zm-B,263,265
+pTAN230,aox1,alpha,33.09,Zm00001eb168620_P002 pep chromosome:Zm-B,308,311
+pTAN231,aox1,alpha,23.95,Zm00001eb043080_P001 pep chromosome:Zm-B,229,231
+pTAN232,aox1,alpha,28.51,,,264
+pTAN233,aox1,alpha,29.62,,,275
+pTAN234,aox1,alpha,34.85,jgi|Fusgr2_1|1491513|fgenesh1_kg.2_#_266,297,322
+pTAN237,aox1,alpha,26.93,sp|Q9M2U5|CHI5_ARATH Endochitinase EP3 O,191,247
+pTAN238,aox1,alpha,89.61,tr|A0AAD9SBX7|A0AAD9SBX7_DIAAM Minor ext,397,827
+pTAN242,aox1,alpha,94.54,tr|A0AAD9SBX7|A0AAD9SBX7_DIAAM Minor ext,424,873
+pTAN243,aox1,alpha,33.42,,,291
+pTAN244,aox1,alpha,30.75,,,274
+pTAN245,aox1,alpha,31.61,,,278
+pTAN246,aox1,alpha,49.69,Zm00001eb111670_P002 pep chromosome:Zm-B,447,450
+pTAN247,aox1,alpha,17.99,,,167
+pTAN248,aox1,alpha,82.84,,,740
+pTAN249,aox1,alpha,22.80,Zm00001eb272660_P001 pep chromosome:Zm-B,131,210
+pTAN250,aox1,alpha,39.72,jgi|Fusve2|3816|FVEG_08679T0,222,387
+pTAN251,aox1,alpha,37.87,jgi|Fusve2|3816|FVEG_08679T0,232,366
+pTAN252,aox1,alpha,41.42,jgi|Fusve2|495|FVEG_00370T0,396,398
+pTAN253,aox1,alpha,38.42,sp|R4IR27|ASES_SARSR Subtilisin-like ser,373,375
+pTAN254,gap,cytoplasmic,49.41,Zm00001eb111670_P002 pep chromosome:Zm-B,447,448
+pTAN256,aox1,alpha,27.27,tr|A0ABM3AVM1|A0ABM3AVM1_GOSHI Cysteine-,218,243
+pTAN257,aox1,alpha,26.63,Zm00001eb043080_P001 pep chromosome:Zm-B,229,254
+pTAN258,aox1,alpha,38.78,sp|A0A0A7LRQ7|PGH_EPISO Polyglycine hydr,346,347
+pTAN259,aox1,alpha,68.25,sp|C7YS44|PGH_FUSV7 Polyglycine hydrolas,613,616
+pTAN260,aox1,alpha,68.30,sp|C7YS44|PGH_FUSV7 Polyglycine hydrolas,612,616
+pTAN261,aox1,alpha,68.21,sp|C7YS44|PGH_FUSV7 Polyglycine hydrolas,611,616
+pTAN262,aox1,alpha,25.30,tr|A0A3B6HS17|A0A3B6HS17_WHEAT Gnk2-homo,239,241
+pTAN263,aox1,alpha,41.13,jgi|Fusgr2_1|1556621|fgenesh1_pm.1_#_176,393,395
+pTAN264,aox1,alpha,8.10,,,83
+pTAN270,aox1,cytoplasmic,30.69,jgi|Fusve2|11343|FVEG_12985T0,171,280
+pTAN271,aox1,cytoplasmic,30.82,jgi|Fusve2|11343|FVEG_12985T0,170,281
+pTAN272,aox1,alpha,25.60,jgi|Fusgr2_1|1417195|estExt_Genemark4.C_,233,235
+pTAN273,aox1,alpha,38.41,sp|R4IR27|ASES_SARSR Subtilisin-like ser,325,375
+pTAN274,aox1,alpha,38.61,sp|R4IR27|ASES_SARSR Subtilisin-like ser,320,375
+pTAN275,aox1,alpha,38.42,sp|R4IR27|ASES_SARSR Subtilisin-like ser,293,374
+pTAN276,aox1,alpha,38.58,sp|R4IR27|ASES_SARSR Subtilisin-like ser,316,375
+pTAN277,aox1,alpha,38.36,sp|R4IR27|ASES_SARSR Subtilisin-like ser,327,375
+pTAN278,aox1,alpha,25.80,jgi|Fusgr2_1|1363842|estExt_Genewise1Plu,237,239
+pTAN279,aox1,alpha,21.67,jgi|Fusgr2_1|1464784|fgenesh1_kg.1_#_461,207,209
+pTAN280,aox1,alpha,9.49,jgi|Fusgr2_1|1188508|CE188508_717,88,90
+pTAN281,aox1,alpha,32.71,jgi|Fusgr2_1|1554174|fgenesh1_kg.4_#_265,295,301
+pTAN282,aox1,alpha,52.39,,,521
+pTAN283,aox1,alpha,38.18,Zm00001eb088160_P001 pep chromosome:Zm-B,158,342
+pTAN284,aox1,alpha,38.04,Zm00001eb419730_P001 pep chromosome:Zm-B,326,351
+pTAN285,aox1,alpha,38.16,Zm00001eb088060_P001 pep chromosome:Zm-B,323,348
+pTAN286,aox1,alpha,37.36,Zm00001eb380320_P001 pep chromosome:Zm-B,317,342
+pTAN287,aox1,alpha,47.92,jgi|Fusgr2_1|1575850|estExt_fgenesh1_pg.,420,422
+pTAN288,aox1,alpha,37.98,,,334
+pTAN289,aox1,alpha,41.48,,,352
+pTAN290,aox1,alpha,16.12,,,140
+pTAN291,aox1,alpha,76.64,Zm00001eb074290_P001 pep chromosome:Zm-B,362,725
+pTAN292,aox1,alpha,76.53,Zm00001eb021530_P001 pep chromosome:Zm-B,728,730
+pTAN293,gap,cytoplasmic,86.99,jgi|Fusgr2_1|1353699|estExt_Genewise1.C_,400,793
+pTAN294,aox1,alpha,12.96,jgi|Fusve2|8781|FVEG_12330T0,121,123
+pTAN295,aox1,alpha,12.98,jgi|Fusgr2_1|1555146|fgenesh1_kg.4_#_275,122,124
+pTAN296,aox1,alpha,13.20,jgi|Fusve2|13486|FVEG_03005T0,121,123
+pTAN297,aox1,alpha,13.01,jgi|Fusgr2_1|1460730|fgenesh1_kg.1_#_421,121,123
+pTAN298,aox1,alpha,59.31,Zm00001eb255840_P001 pep chromosome:Zm-B,303,521
+pTAN301,aox1,alpha,19.42,Zm00001eb361090_P001 pep chromosome:Zm-B,181,181
+pTAN302,aox1,alpha,20.88,jgi|Fusgr2_1|1374228|fgenesh1_pg.2_#_156,201,201
+pTAN303,aox1,cytoplasmic,39.80,jgi|Fusve2|399|FVEG_00314T0,364,364
+pTAN304,aox1,alpha,39.80,jgi|Fusve2|399|FVEG_00314T0,364,364
+pTAN305,aox1,alpha,22.62,jgi|Fusgr2_1|1492183|fgenesh1_kg.2_#_272,216,216
+pTAN306,aox1,alpha,45.64,sp|Q8N0V5-2|GNT2A_HUMAN Isoform B of N-a,375,398
+pTAN307,aox1,alpha,24.74,jgi|Fusgr2_1|1581764|estExt_fgenesh1_pg.,229,229
+pTAN309,aox1,alpha,20.15,jgi|Fusve2|9172|FVEG_01630T0,189,189
+pTAN310,aox1,alpha,22.04,jgi|Fusve2|9172|FVEG_01630T0,189,203
+pTAN312,aox1,alpha,22.18,jgi|Fusve2|9172|FVEG_01630T0,190,205
+pTAN313,aox1,alpha,8.89,jgi|Fusve2|8710|FVEG_17206T0,77,77
+pTAN314,aox1,alpha,10.78,jgi|Fusve2|8710|FVEG_17206T0,77,91
+pTAN316,aox1,alpha,9.37,,,82
+pTAN317,aox1,alpha,13.08,jgi|Fusve2|4087|FVEG_08896T0,100,114
+pTAN318,aox1,alpha,13.52,jgi|Fusve2|3545|FVEG_08459T0,103,117
+pTAN319,aox1,alpha,15.56,jgi|Fusve2|14465|FVEG_03708T0,126,140
+pTAN320,aox1,alpha,14.58,jgi|Fusve2|8781|FVEG_12330T0,121,135
+pTAN321,aox1,alpha,17.17,jgi|Fusve2|3425|FVEG_16301T0,142,156
+pTAN322,aox1,alpha,17.45,jgi|Fusve2|13369|FVEG_15153T0,146,160
+pTAN323,aox1,alpha,18.35,jgi|Fusve2|12039|FVEG_13565T0,151,165

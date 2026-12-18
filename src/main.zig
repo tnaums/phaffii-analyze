@@ -46,6 +46,7 @@ const Komagataella = struct {
         errdefer codingRegion.deinit(allocator);
         try codingRegion.addTranslation(allocator);
         const s = determineSecretion(codingRegion);
+        std.debug.print("filepath: {s}\tsecretion: {}\n", .{ filepath, s });
         const r = try recombinantProtein(allocator, codingRegion, s);
         errdefer r.deinit(allocator);
         const lb = try localBlastBestHit(io, allocator, r);
@@ -344,13 +345,13 @@ pub fn main(init: std.process.Init) !void {
                 if (start) {
                     const id: [3]u8 = entry.name[4..7].*;
                     const integer = try std.fmt.parseInt(u16, &id, 10);
-                    std.debug.print("integer: {d}\n", .{integer});
+//                    std.debug.print("integer: {d}\n", .{integer});
                     const eid: PlasmidIdentifier = @enumFromInt(integer);
                     const answer = try returnExpectedFile(allocator, io, directory, entry.name);
                     if (answer) |value| {
                         defer allocator.free(value);
                         const fullPath = try std.fmt.allocPrint(allocator, "{s}{s}/{s}", .{ directory, entry.name, value });
-                        std.debug.print("fullPath: {s}\n", .{fullPath});
+//                        std.debug.print("fullPath: {s}\n", .{fullPath});
                         defer allocator.free(fullPath);
                         const k = Komagataella.init(io, allocator, fullPath) catch |err| {
                             if (err == KpError.PromoterNotFound) {
@@ -368,7 +369,7 @@ pub fn main(init: std.process.Init) !void {
 //                        try k.printCSV(io, stdout);
 //                        try stdout.writeStreamingAll(io, "----------------------------------------\n");
                     } else {
-                        std.debug.print("The answer had no value.\n", .{});
+                        std.debug.print("The expected file was not found for {s}.\n", .{entry.name});
                         continue;
                     }
 
@@ -394,6 +395,7 @@ pub fn main(init: std.process.Init) !void {
     while (i < 400) : (i += 1) {
         const k = plasmids.get(@enumFromInt(i));
         if (k) |value| {
+            std.debug.print("The key is: {d}\n", .{i});
             try value.printCSV(io, stdout);
         }
     }
@@ -412,7 +414,8 @@ fn returnExpectedFile(allocator: std.mem.Allocator, io: Io, directory: []const u
                 const start = std.mem.startsWith(u8, entry.name, "pTAN");
                 const end = std.mem.endsWith(u8, entry.name, ".fa");
                 const length = (entry.name.len == 10);
-                if (start and end and length) {
+                const correct_match = (std.mem.eql(u8, folder[0..7], entry.name[0..entry.name.len - 3]));
+                if (start and end and length and correct_match) {
                     const def = try allocator.dupe(u8, entry.name);
                     return def;
                     }

@@ -6,6 +6,11 @@ const promoter = enum { aox1, gap, unknown };
 const secretion = enum { alpha, ost, cytoplasmic };
 const organism = enum { unknown, verticillioides };
 const PlasmidIdentifier = enum(u16) { _ };
+fn lessThan(_: void, a: PlasmidIdentifier, b: PlasmidIdentifier) bool {
+    return @intFromEnum(a) < @intFromEnum(b);
+}
+const PlasmidMap = std.AutoHashMapUnmanaged(PlasmidIdentifier, Komagataella);
+
 const KpError = error{
     PromoterNotFound,
     CodingNotFound,
@@ -228,10 +233,8 @@ const Komagataella = struct {
         try writer.print("{f}\n", .{self.recombinant});
     }
 
-    pub fn printCSV(self: Komagataella, io: Io, file: Io.File) !void {
-        var buffer: [700]u8 = undefined;
+    pub fn printCSV(self: Komagataella, writer: *Io.Writer) !void {
 
-        var line: []u8 = undefined;
         if (self.localBlast) |value| {
             var def_buf: [40]u8 = undefined;
             var definition: []u8 = undefined;
@@ -240,48 +243,19 @@ const Komagataella = struct {
             } else {
                 definition = try std.fmt.bufPrint(&def_buf, "{s}", .{value.def[0..40]});
             }
-            line = try std.fmt.bufPrint(&buffer, "{s},{s},{s},{d:.2},{s},{d},{d}\n", .{ self.plasmid.header[0..7], @tagName(self.promoter), @tagName(self.secretion), self.recombinant.mass, definition, value.identity, self.recombinant.sequence.len });
+            try writer.print( "{s},{s},{s},{d:.2},{s},{d},{d}\n", .{ self.plasmid.header[0..7], @tagName(self.promoter), @tagName(self.secretion), self.recombinant.mass, definition, value.identity, self.recombinant.sequence.len });
         } else {
-            line = try std.fmt.bufPrint(&buffer, "{s},{s},{s},{d:.2},,,{d}\n", .{ self.plasmid.header[0..7], @tagName(self.promoter), @tagName(self.secretion), self.recombinant.mass, self.recombinant.sequence.len });
+            try writer.print("{s},{s},{s},{d:.2},,,{d}\n", .{ self.plasmid.header[0..7], @tagName(self.promoter), @tagName(self.secretion), self.recombinant.mass, self.recombinant.sequence.len });
         }
-        try file.writeStreamingAll(io, line);
+        try writer.flush();
     }
 };
-
-// pub fn main(init: std.process.Init) !void {
-//     const stdout = std.Io.File.stdout();
-
-//     const args = try init.minimal.args.toSlice(init.arena.allocator());
-//     if (args.len != 2) {
-//         std.debug.print("Usage: {s} <filename.fa>\n", .{args[0]});
-//         return;
-//     }
-
-//     const filepath = args[1];
-
-//     var k = try Komagataella.init(init.io, init.gpa, filepath);
-//     defer k.deinit(init.gpa);
-
-//     const fs = try std.fmt.allocPrint(init.gpa, "{f}\n", .{k.coding});
-//     defer init.gpa.free(fs);
-//     try stdout.writeStreamingAll(init.io, fs);
-        
-//     try k.coding.mapDNA(init.gpa, init.io, stdout, fasta.readingframe.first);
-
-//     try stdout.writeStreamingAll(init.io, "----------------------------------------\n");
-
-//     const kf = try std.fmt.allocPrint(init.gpa, "{f}\n", .{k});
-//     defer init.gpa.free(kf);
-//     try stdout.writeStreamingAll(init.io, kf);
-
-//     try k.printCSV(init.io, stdout);
-// }
 
 fn getBlastpBestHit(allocator: std.mem.Allocator, blastResult: []u8) !?BestLocalBlastHit {
     var def: []u8 = undefined;
     var size: usize = undefined;
 
-//    std.debug.print("{s}\n", .{blastResult});
+
     var hits = std.mem.tokenizeSequence(u8, blastResult, "<Hit>");
     _ = hits.next(); // discard header info
     if (hits.next()) |value| { // if there is a hit, process the best (first) one
@@ -302,16 +276,14 @@ fn getBlastpBestHit(allocator: std.mem.Allocator, blastResult: []u8) !?BestLocal
     return null;
 }
 
-// This is code to integrate for analyzing all plasmids at once...
-// const KpFolder = struct {
-//     name: []const u8,
-//     seqFile: ?[]const u8 = null,
-// };
 
 pub fn main(init: std.process.Init) !void {
     const io = init.io;
     const allocator = init.gpa;
+    var stdout_buffer: [1024]u8 = undefined;
     const stdout = std.Io.File.stdout();
+    var stdout_writer = stdout.writer(io, &stdout_buffer);
+    const stdout_int = &stdout_writer.interface;
     
     const args = try init.minimal.args.toSlice(init.arena.allocator());
     if (args.len != 2) {
@@ -319,7 +291,7 @@ pub fn main(init: std.process.Init) !void {
         return;
     }
 
-    var plasmids: std.AutoHashMapUnmanaged(PlasmidIdentifier, Komagataella) = .empty;
+    var plasmids: PlasmidMap = .empty;
     defer {
 	var it = plasmids.valueIterator();
 	while (it.next()) |value_ptr| {
@@ -345,13 +317,11 @@ pub fn main(init: std.process.Init) !void {
                 if (start) {
                     const id: [3]u8 = entry.name[4..7].*;
                     const integer = try std.fmt.parseInt(u16, &id, 10);
-//                    std.debug.print("integer: {d}\n", .{integer});
                     const eid: PlasmidIdentifier = @enumFromInt(integer);
                     const answer = try returnExpectedFile(allocator, io, directory, entry.name);
                     if (answer) |value| {
                         defer allocator.free(value);
                         const fullPath = try std.fmt.allocPrint(allocator, "{s}{s}/{s}", .{ directory, entry.name, value });
-//                        std.debug.print("fullPath: {s}\n", .{fullPath});
                         defer allocator.free(fullPath);
                         const k = Komagataella.init(io, allocator, fullPath) catch |err| {
                             if (err == KpError.PromoterNotFound) {
@@ -360,14 +330,7 @@ pub fn main(init: std.process.Init) !void {
                             } // ignore if it isn't one of the expression plasmids
                             return err;
                         };
-//                        std.debug.print("k: {}\n", .{k});
-//                        defer k.deinit(allocator);
                         try plasmids.put(allocator, eid, k);
-                        // const kf = try std.fmt.allocPrint(allocator, "{f}", .{k});
-                        // defer allocator.free(kf);
-                        // try stdout.writeStreamingAll(io, kf);
-//                        try k.printCSV(io, stdout);
-//                        try stdout.writeStreamingAll(io, "----------------------------------------\n");
                     } else {
                         std.debug.print("The expected file was not found for {s}.\n", .{entry.name});
                         continue;
@@ -379,26 +342,27 @@ pub fn main(init: std.process.Init) !void {
         }
 
     }
-    // First print all Komagataella structs in order, according to format
-    var i: u16 = 100;
-    while (i < 400) : (i += 1) {
-        const k = plasmids.get(@enumFromInt(i));
-        if (k) |value| {
-            const kf = try std.fmt.allocPrint(allocator, "{f}", .{value});
-            defer allocator.free(kf);
-            try stdout.writeStreamingAll(io, kf);
-            try stdout.writeStreamingAll(io, "----------------------------------------\n");
-        }
+    try printMapSorted(allocator, stdout_int, plasmids);
+}
+
+fn printMapSorted(allocator: std.mem.Allocator, writer: *std.Io.Writer, plasmidMap: PlasmidMap) !void {
+    var keys = std.ArrayList(PlasmidIdentifier).empty;
+    defer keys.deinit(allocator);
+    
+    var it = plasmidMap.iterator();
+    while (it.next()) |entry| {
+        try keys.append(allocator, entry.key_ptr.*);
     }
-    // Second print all Komagataella structs in csv
-    i = 100;
-    while (i < 400) : (i += 1) {
-        const k = plasmids.get(@enumFromInt(i));
-        if (k) |value| {
-            std.debug.print("The key is: {d}\n", .{i});
-            try value.printCSV(io, stdout);
-        }
+    std.mem.sort(PlasmidIdentifier, keys.items, {}, lessThan);
+
+    for (keys.items) |key| {
+        try writer.print("{f}", .{plasmidMap.get(key).?});
+        try writer.print("----------------------------------------\n", .{});
     }
+    for (keys.items) |key| {
+        try plasmidMap.get(key).?.printCSV(writer);
+    }    
+    try writer.flush();
 }
 
 fn returnExpectedFile(allocator: std.mem.Allocator, io: Io, directory: []const u8, folder: []const u8) !?[]const u8 {

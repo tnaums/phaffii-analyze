@@ -51,7 +51,6 @@ const Komagataella = struct {
         errdefer codingRegion.deinit(allocator);
         try codingRegion.addTranslation(allocator);
         const s = determineSecretion(codingRegion);
-        std.debug.print("filepath: {s}\tsecretion: {}\n", .{ filepath, s });
         const r = try recombinantProtein(allocator, codingRegion, s);
         errdefer r.deinit(allocator);
         const lb = try localBlastBestHit(io, allocator, r);
@@ -87,7 +86,7 @@ const Komagataella = struct {
 
         // second, perform localblast against database
         const argv1 = [_][]const u8{ "blastp", "-query", "blastdb/query.fa", "-db", "blastdb/combined/combined.aa.fasta", "-outfmt", "5", "-out", "-", "-evalue", "1e-50" };
-//        const argv1 = [_][]const u8{ "blastp", "-query", "blastdb/query.fa", "-db", "blastdb/corn/Zea_mays.Zm-B73-REFERENCE-NAM-5.0.pep.all.fa", "-outfmt", "5", "-out", "-", "-evalue", "1e-50" };        
+        //        const argv1 = [_][]const u8{ "blastp", "-query", "blastdb/query.fa", "-db", "blastdb/corn/Zea_mays.Zm-B73-REFERENCE-NAM-5.0.pep.all.fa", "-outfmt", "5", "-out", "-", "-evalue", "1e-50" };
         const proc1 = try std.process.run(
             allocator,
             io,
@@ -154,7 +153,7 @@ const Komagataella = struct {
             },
             .gap => {
                 const codingEnd = std.mem.indexOf(u8, dna.sequence, "GTTTTAGCCTTAGAC") orelse dna.sequence.len;
-                if (std.mem.eql(u8, dna.sequence[492..495], "ATG")){ // This is for secreted plasmids
+                if (std.mem.eql(u8, dna.sequence[492..495], "ATG")) { // This is for secreted plasmids
                     return try fasta.DNA.init(allocator, newHeader, dna.sequence[492..codingEnd]);
                 }
                 // This is for cytoplasmic plasmids
@@ -234,16 +233,15 @@ const Komagataella = struct {
     }
 
     pub fn printCSV(self: Komagataella, writer: *Io.Writer) !void {
-
         if (self.localBlast) |value| {
             var def_buf: [40]u8 = undefined;
             var definition: []u8 = undefined;
             if (value.def.len < 40) {
-                definition = try std.fmt.bufPrint(&def_buf, "{s}",.{value.def});
+                definition = try std.fmt.bufPrint(&def_buf, "{s}", .{value.def});
             } else {
                 definition = try std.fmt.bufPrint(&def_buf, "{s}", .{value.def[0..40]});
             }
-            try writer.print( "{s},{s},{s},{d:.2},{s},{d},{d}\n", .{ self.plasmid.header[0..7], @tagName(self.promoter), @tagName(self.secretion), self.recombinant.mass, definition, value.identity, self.recombinant.sequence.len });
+            try writer.print("{s},{s},{s},{d:.2},{s},{d},{d}\n", .{ self.plasmid.header[0..7], @tagName(self.promoter), @tagName(self.secretion), self.recombinant.mass, definition, value.identity, self.recombinant.sequence.len });
         } else {
             try writer.print("{s},{s},{s},{d:.2},,,{d}\n", .{ self.plasmid.header[0..7], @tagName(self.promoter), @tagName(self.secretion), self.recombinant.mass, self.recombinant.sequence.len });
         }
@@ -254,7 +252,6 @@ const Komagataella = struct {
 fn getBlastpBestHit(allocator: std.mem.Allocator, blastResult: []u8) !?BestLocalBlastHit {
     var def: []u8 = undefined;
     var size: usize = undefined;
-
 
     var hits = std.mem.tokenizeSequence(u8, blastResult, "<Hit>");
     _ = hits.next(); // discard header info
@@ -276,7 +273,6 @@ fn getBlastpBestHit(allocator: std.mem.Allocator, blastResult: []u8) !?BestLocal
     return null;
 }
 
-
 pub fn main(init: std.process.Init) !void {
     const io = init.io;
     const allocator = init.gpa;
@@ -284,7 +280,7 @@ pub fn main(init: std.process.Init) !void {
     const stdout = std.Io.File.stdout();
     var stdout_writer = stdout.writer(io, &stdout_buffer);
     const stdout_int = &stdout_writer.interface;
-    
+
     const args = try init.minimal.args.toSlice(init.arena.allocator());
     if (args.len != 2) {
         std.debug.print("Usage: {s} <directory>\n", .{args[0]});
@@ -293,13 +289,12 @@ pub fn main(init: std.process.Init) !void {
 
     var plasmids: PlasmidMap = .empty;
     defer {
-	var it = plasmids.valueIterator();
-	while (it.next()) |value_ptr| {
-	    value_ptr.*.deinit(allocator);
-	}
-	plasmids.deinit(allocator);
+        var it = plasmids.valueIterator();
+        while (it.next()) |value_ptr| {
+            value_ptr.*.deinit(allocator);
+        }
+        plasmids.deinit(allocator);
     }
-
 
     const directory = args[1];
     const cwd = std.Io.Dir.cwd();
@@ -335,12 +330,12 @@ pub fn main(init: std.process.Init) !void {
                         std.debug.print("The expected file was not found for {s}.\n", .{entry.name});
                         continue;
                     }
-
                 }
             },
-            else => { continue; },
+            else => {
+                continue;
+            },
         }
-
     }
     try printMapSorted(allocator, stdout_int, plasmids);
 }
@@ -348,7 +343,7 @@ pub fn main(init: std.process.Init) !void {
 fn printMapSorted(allocator: std.mem.Allocator, writer: *std.Io.Writer, plasmidMap: PlasmidMap) !void {
     var keys = std.ArrayList(PlasmidIdentifier).empty;
     defer keys.deinit(allocator);
-    
+
     var it = plasmidMap.iterator();
     while (it.next()) |entry| {
         try keys.append(allocator, entry.key_ptr.*);
@@ -361,13 +356,13 @@ fn printMapSorted(allocator: std.mem.Allocator, writer: *std.Io.Writer, plasmidM
     }
     for (keys.items) |key| {
         try plasmidMap.get(key).?.printCSV(writer);
-    }    
+    }
     try writer.flush();
 }
 
 fn returnExpectedFile(allocator: std.mem.Allocator, io: Io, directory: []const u8, folder: []const u8) !?[]const u8 {
     var buff: [1024]u8 = undefined;
-    const path = try std.fmt.bufPrint(&buff, "{s}/{s}", .{directory,folder});
+    const path = try std.fmt.bufPrint(&buff, "{s}/{s}", .{ directory, folder });
     const subdir = std.Io.Dir.cwd().openDir(io, path, .{ .iterate = true }) catch |err| {
         return err;
     };
@@ -378,13 +373,15 @@ fn returnExpectedFile(allocator: std.mem.Allocator, io: Io, directory: []const u
                 const start = std.mem.startsWith(u8, entry.name, "pTAN");
                 const end = std.mem.endsWith(u8, entry.name, ".fa");
                 const length = (entry.name.len == 10);
-                const correct_match = (std.mem.eql(u8, folder[0..7], entry.name[0..entry.name.len - 3]));
+                const correct_match = (std.mem.eql(u8, folder[0..7], entry.name[0 .. entry.name.len - 3]));
                 if (start and end and length and correct_match) {
                     const def = try allocator.dupe(u8, entry.name);
                     return def;
-                    }
+                }
             },
-            else => { continue; },
+            else => {
+                continue;
+            },
         }
     }
     return null;

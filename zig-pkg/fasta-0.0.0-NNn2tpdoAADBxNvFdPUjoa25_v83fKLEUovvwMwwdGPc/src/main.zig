@@ -101,6 +101,4 @@ pub fn main(init: std.process.Init) !void {
     const finalTally = try std.fmt.allocPrint(init.gpa, "Created {d} Fasta objects\n", .{counter});
     defer init.gpa.free(finalTally);
     try stdout.writeStreamingAll(init.io, finalTally);
-
-
 }

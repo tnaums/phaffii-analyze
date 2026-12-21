@@ -37,7 +37,6 @@ pub const DNA = struct {
     complement: []const u8,
     translation: ?[6][]u8 = null,
 
-    
     pub fn init(allocator: std.mem.Allocator, header: []const u8, sequence: []const u8) !DNA {
         const h = try allocator.dupe(u8, header);
         errdefer allocator.free(h);
@@ -54,7 +53,9 @@ pub const DNA = struct {
 
     pub fn deinit(self: DNA, allocator: std.mem.Allocator) void {
         if (self.translation) |value| {
-            for (0..6) |t| {allocator.free(value[t]);}
+            for (0..6) |t| {
+                allocator.free(value[t]);
+            }
         }
         allocator.free(self.complement);
         allocator.free(self.sequence);
@@ -86,12 +87,12 @@ pub const DNA = struct {
         }
         var aminoacids = std.ArrayList(u8).empty;
         defer aminoacids.deinit(allocator);
-        switch(frame) {
+        switch (frame) {
             .first => {
                 for (selectedFrame) |aa| {
                     try aminoacids.append(allocator, aa);
                     try aminoacids.append(allocator, ' ');
-                    try aminoacids.append(allocator, ' ');                    
+                    try aminoacids.append(allocator, ' ');
                 }
             },
             .second => {
@@ -106,20 +107,19 @@ pub const DNA = struct {
                     try aminoacids.append(allocator, ' ');
                     try aminoacids.append(allocator, ' ');
                     try aminoacids.append(allocator, aa);
-                }  
+                }
             },
         }
         var index: usize = 0;
         var buffer1: [70]u8 = undefined;
         var buffer2: [70]u8 = undefined;
         var buffer3: [70]u8 = undefined;
-        var buffer4: [70]u8 = undefined;        
+        var buffer4: [70]u8 = undefined;
         while (index < self.sequence.len - 60) : (index += 60) {
-
-            const line1 = try std.fmt.bufPrint(&buffer1, "{s}\n", .{self.sequence[index..index + 60]});
+            const line1 = try std.fmt.bufPrint(&buffer1, "{s}\n", .{self.sequence[index .. index + 60]});
             const line2 = try std.fmt.bufPrint(&buffer2, "{s} {d:>5}\n", .{ ruler, index + 60 });
-            const line3 = try std.fmt.bufPrint(&buffer3, "{s}\n", .{self.complement[index..index + 60]});
-            const line4 = try std.fmt.bufPrint(&buffer4, "{s}\n", .{aminoacids.items[index..index + 60]});
+            const line3 = try std.fmt.bufPrint(&buffer3, "{s}\n", .{self.complement[index .. index + 60]});
+            const line4 = try std.fmt.bufPrint(&buffer4, "{s}\n", .{aminoacids.items[index .. index + 60]});
             try file.writeStreamingAll(io, line1);
             try file.writeStreamingAll(io, line2);
             try file.writeStreamingAll(io, line3);
@@ -127,7 +127,7 @@ pub const DNA = struct {
             try file.writeStreamingAll(io, "\n");
         }
         const line1 = try std.fmt.bufPrint(&buffer1, "{s}\n", .{self.sequence[index..]});
-        const line2 = try std.fmt.bufPrint(&buffer2, "{s} {d:>5}\n", .{ruler[0..line1.len - 1], index + line1.len - 1});
+        const line2 = try std.fmt.bufPrint(&buffer2, "{s} {d:>5}\n", .{ ruler[0 .. line1.len - 1], index + line1.len - 1 });
         const line3 = try std.fmt.bufPrint(&buffer3, "{s}\n", .{self.complement[index..]});
         const line4 = try std.fmt.bufPrint(&buffer4, "{s}\n", .{aminoacids.items[index..]});
         try file.writeStreamingAll(io, line1);
@@ -148,7 +148,7 @@ pub const DNA = struct {
         } else {
             filter = 0;
         }
-        
+
         var seq: []u8 = undefined;
         if (self.translation) |value| {
             for (0..6) |i| {
@@ -166,9 +166,8 @@ pub const DNA = struct {
                 }
             }
         }
-
     }
-    
+
     fn reverseComplement(allocator: std.mem.Allocator, forward: []const u8) ![]const u8 {
         var revcomp = try allocator.alloc(u8, forward.len);
         var i = forward.len;
@@ -267,13 +266,13 @@ pub const Protein = struct {
 
         return mass / 1000;
     }
-        pub fn format(self: Protein, writer: *Io.Writer) !void {
-            try writer.print(">{s}|{d:.2}kDa\n", .{ self.header, self.mass });
-            var lineIndex: usize = 0;
-            while (lineIndex + 60 < self.sequence.len) : (lineIndex += 60) {
-                try writer.print("{s}\n", .{self.sequence[lineIndex .. lineIndex + 60]});
-            }
-            try writer.print("{s}\n", .{self.sequence[lineIndex..]});
+    pub fn format(self: Protein, writer: *Io.Writer) !void {
+        try writer.print(">{s}|{d:.2}kDa\n", .{ self.header, self.mass });
+        var lineIndex: usize = 0;
+        while (lineIndex + 60 < self.sequence.len) : (lineIndex += 60) {
+            try writer.print("{s}\n", .{self.sequence[lineIndex .. lineIndex + 60]});
+        }
+        try writer.print("{s}\n", .{self.sequence[lineIndex..]});
     }
 };
 

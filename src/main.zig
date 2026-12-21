@@ -7,7 +7,7 @@ const secretion = enum { alpha, ost, cytoplasmic };
 const organism = enum { unknown, verticillioides };
 const PlasmidIdentifier = enum(u16) { _ };
 fn lessThan(_: void, a: PlasmidIdentifier, b: PlasmidIdentifier) bool {
-    return @intFromEnum(a) < @intFromEnum(b);
+    return @backingInt(a) < @backingInt(b);
 }
 const PlasmidMap = std.AutoHashMapUnmanaged(PlasmidIdentifier, Komagataella);
 
@@ -312,7 +312,7 @@ pub fn main(init: std.process.Init) !void {
                 if (start) {
                     const id: [3]u8 = entry.name[4..7].*;
                     const integer = try std.fmt.parseInt(u16, &id, 10);
-                    const eid: PlasmidIdentifier = @enumFromInt(integer);
+                    const eid: PlasmidIdentifier = @fromBackingInt(@intCast(integer));
                     const answer = try returnExpectedFile(allocator, io, directory, entry.name);
                     if (answer) |value| {
                         defer allocator.free(value);

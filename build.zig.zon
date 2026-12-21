@@ -1,13 +1,13 @@
 .{
     .name = .phaffii_analyze,
-    .version = "0.0.0",
+    .version = "0.1.0",
     .fingerprint = 0xeae14f7a96dba2df, // Changing this has security and trust implications.
-    .minimum_zig_version = "0.16.0",
+    .minimum_zig_version = "0.17.1",
     .dependencies = .{
         .fasta = .{
-            .url = "git+https://github.com/tnaums/fasta#4b18c684a1f76023a01745f9bfe681b9f5e549ab",
+            .url = "git+https://github.com/tnaums/fasta#f0b91e9ea64ad031591be9b684f8c6d5322f3b82",
             .branch = "main",
-            .hash = "fasta-0.0.0-NNn2tuBrAABL078TiHm2qecdOY0yuA7OXKhb3Yd20iLc",
+            .hash = "fasta-0.1.0-NNn2tpOqAACiCNXjBw3lBDg5Z42axCIYWXZ-IQtC2HA8",
         },
     },
     .paths = .{

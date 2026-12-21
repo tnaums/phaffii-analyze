@@ -72,7 +72,7 @@ pub const DNA = struct {
     }
 
     pub fn mapDNA(self: *DNA, allocator: std.mem.Allocator, io: Io, file: Io.File, frame: readingframe) !void {
-        const frameInt = @intFromEnum(frame);
+        const frameInt = @backingInt(frame);
         const ruler = "----:----|----:----|----:----|----:----|----:----|----:----|";
         if (self.translation) |value| {
             _ = value;
